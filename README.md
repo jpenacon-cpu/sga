@@ -5,3 +5,4 @@ Estudaintes:
 Jahir Peña Condori Desarrollador backend	100%
 Rodrigo Nelson Zeballos Bruna frontend
 jose luis julian adco ahuanlla frontend
+Daniel Adriano Gonzales Trelles Quality Assurerance
