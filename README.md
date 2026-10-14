@@ -1,0 +1,4 @@
+Descripción de la aplicación web
+Se trata de una aplicación web que permite a los estudiantes inscribirse en cursos específicos.
+Estudaintes:
+Jahir Peña Condori Desarrollador backend	100%
