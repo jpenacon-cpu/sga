@@ -16,7 +16,7 @@ exports.register = async (req,res) => {
         });
     };
     const existingUser = users.find(u => u.email === email);
-    if (!existingUser){
+    if (existingUser){
         return res.status(409).json({
             status: 'fail',
             message: 'EL usuario ya existe',
