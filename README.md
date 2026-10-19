@@ -6,9 +6,10 @@
 
 | Equipo | Rol | Porcentaje |
 | :--- | :--- | :---: |
-| jpenacon | Coordinador / Desarrollador backend | 34% |
-| jadcoah-ux | Desarrolladora frontend (HTML/CSS) | 33% |
-| rodrigozeballosbruna-cell | Desarrollador frontend (JS Fetch) | 33% |
+| jpenacon | Coordinador / Desarrollador backend | 25% |
+| jadcoah-ux | Desarrolladora frontend (HTML/CSS) | 25% |
+| rodrigozeballosbruna-cell | Desarrollador frontend (JS Fetch) | 25% |
+| usuario-qa | QA / Control de Calidad y Pruebas | 25% |
 | | **Total** | **100%** |
 
 | Entregables | URL |
