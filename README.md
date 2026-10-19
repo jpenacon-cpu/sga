@@ -1,8 +1,67 @@
-PROYECTO: SISTEMA DE GESTIÓN ACADÉMICA
-Descripción de la aplicación web
-Se trata de una aplicación web que permite a los estudiantes inscribirse en cursos específicos.
-Estudaintes:
-Jahir Peña Condori Desarrollador backend	100%
-Rodrigo Nelson Zeballos Bruna frontend
-jose luis julian adco ahuanlla frontend
-Daniel Adriano Gonzales Trelles Quality Assurerance
+# Proyecto : SGA (Sistema de Gestión Académica)
+
+## Descripción de la aplicación web
+
+* Se trata de una aplicación web modular basada en el patrón MVC que permite el registro de usuarios, autenticación mediante sesiones seguras con cookies, gestión de perfiles y visualización/inscripción de cursos universitarios.
+
+| Equipo | Rol | Porcentaje |
+| :--- | :--- | :---: |
+| jpenacon | Coordinador / Desarrollador backend | 34% |
+| jadcoah-ux | Desarrolladora frontend (HTML/CSS) | 33% |
+| rodrigozeballosbruna-cell | Desarrollador frontend (JS Fetch) | 33% |
+| | **Total** | **100%** |
+
+| Entregables | URL |
+| :--- | :--- |
+| **Repositorio** | https://github.com/rescobedoq/sga.git |
+| **Informes** | |
+| lab07 | https://github.com/rescobedoq/sga/blob/main/informes/IDWeb_lab07_avance_proyecto.pdf |
+
+---
+
+## Tecnología utilizada
+
+| Ítem | Tecnología |
+| :--- | :--- |
+| **Desarrollo** | Windows / Linux |
+| | Git |
+| | GitHub |
+| | Visual Studio Code |
+| **Frontend** | HTML5 |
+| | CSS3 |
+| | JavaScript (ES6+ / Fetch API) |
+| **Backend** | Node.js |
+| | Express.js |
+| | bcryptjs (Encriptación Hash) |
+| | express-session (Gestión de Sesiones) |
+| | dotenv (Variables de entorno) |
+
+---
+
+## Estructura del proyecto
+
+```text
+sga/
+├── controllers/
+│   └── authController.js
+├── middleware/
+│   └── authMiddleware.js
+├── public/
+│   ├── css/
+│   │   └── styles.css
+│   ├── js/
+│   │   ├── login.js
+│   │   ├── perfil.js
+│   │   └── register.js
+│   ├── index.html
+│   ├── login.html
+│   ├── perfil.html
+│   └── register.html
+├── routes/
+│   ├── authRoutes.js
+│   └── userRoutes.js
+├── .env
+├── .gitignore
+├── app.js
+├── package.json
+└── README.md
