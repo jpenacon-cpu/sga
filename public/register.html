@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SGA - Crear Cuenta</title>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+    <main class="login-container">
+        <section class="login-card">
+            <header class="login-header">
+                <h1>Crear Cuenta en SGA</h1>
+                <p>Regístrate para acceder al sistema académico</p>
+            </header>
+
+            <form id="registerForm" class="login-form">
+                <div class="form-group">
+                    <label for="email">Correo Institucional:</label>
+                    <input type="email" id="email" name="email" placeholder="alumno@unsa.edu.pe" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Contraseña:</label>
+                    <input type="password" id="password" name="password" placeholder="Mínimo 6 caracteres" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="confirmPassword">Confirmar Contraseña:</label>
+                    <input type="password" id="confirmPassword" name="confirmPassword" placeholder="Repita su contraseña" required>
+                </div>
+
+                <div id="message" class="alert-message"></div>
+
+                <button type="submit" id="btnRegister" class="btn-primary">Registrarse</button>
+            </form>
+
+            <footer class="login-footer">
+                <p>¿Ya tienes una cuenta? <a href="login.html">Inicia sesión aquí</a></p>
+            </footer>
+        </section>
+    </main>
+    
+    <!-- Enlace al JS  -->
+    <script src="js/register.js"></script>
+</body>
+</html>
