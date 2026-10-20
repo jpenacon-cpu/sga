@@ -7,7 +7,7 @@
 | Equipo | Rol | Porcentaje |
 | :--- | :--- | :---: |
 | Jahir Peña Condori | Coordinador / Desarrollador backend | 25% |
-| joseluisjulianadcoahuanlla | Desarrollador frontend (HTML/CSS) | 25% |
+| jose luis adco ahuanlla | Desarrollador frontend (HTML/CSS) | 25% |
 | Rodrigo Nelson Zeballos Bruna | Desarrollador frontend (JS Fetch) | 25% |
 | Daniel Gonzales Trelles | QA / Control de Calidad y Pruebas | 25% |
 | | **Total** | **100%** |
