@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
 const authMiddleware = require('../middleware/authMiddleware');
-const authControllers = require('../controllers/authController');
-router.get('/perfil', authMiddleware.requireAuth, authControllers.getProfile);
+const authController = require('../controllers/authController');
+router.get('/perfil', authMiddleware.requireAuth, authController.getProfile);
 module.exports = router;
