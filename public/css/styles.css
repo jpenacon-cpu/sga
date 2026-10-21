@@ -32,7 +32,13 @@ a {
     font-weight: bold;
     font-size: 15px;
     transition: background-color 0.3s;
-    width: 100%;
+}
+.contenedor-botones {
+    display: grid;
+    justify-content: center;
+    width: 200px;          /* Ancho deseado para los botones */
+    margin: 30px auto 0;   /* Centra el contenedor */
+    gap: 12px;
 }
 
 .btn-primary:hover {

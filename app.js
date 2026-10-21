@@ -16,7 +16,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.use(
   session({
-    secret: SESSION_SECRET,
+    secret: process.env.SESSION_SECRET || 'mi_secreto_super_seguro_123',
     resave: false,
     saveUninitialized: false,
     cookie: {
