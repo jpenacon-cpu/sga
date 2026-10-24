@@ -10,7 +10,79 @@ body {
     color: #333;
 }
 
+ jadcoah-ux
 /* Formularios y Login */
+
+a {
+    text-decoration: none;
+    color: #003366;
+}
+
+/* ==============================================================
+   2. BOTONES GLOBALES (Azul y Dorado)
+   ============================================================== */
+.btn-primary {
+    background-color: #003366;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    font-size: 15px;
+    transition: background-color 0.3s;
+}
+.contenedor-botones {
+    display: grid;
+    justify-content: center;
+    width: 200px;          /* Ancho deseado para los botones */
+    margin: 30px auto 0;   /* Centra el contenedor */
+    gap: 12px;
+}
+
+.btn-primary:hover {
+    background-color: #e6a100;
+    color: #003366;
+}
+
+.btn-outline {
+    background-color: transparent;
+    color: white;
+    border: 1px solid white;
+    padding: 8px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s;
+}
+
+.btn-outline:hover {
+    background-color: #e6a100;
+    border-color: #e6a100;
+    color: #003366;
+}
+
+.btn-enroll {
+    background-color: #003366;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    width: 100%;
+    transition: background-color 0.3s;
+}
+
+.btn-enroll:hover {
+    background-color: #e6a100;
+    color: #003366;
+}
+
+/* ==============================================================
+   3. VISTAS DE AUTENTICACIÓN (Login & Register)
+   ============================================================== */
+ main
 .login-container {
     display: flex;
     justify-content: center;
