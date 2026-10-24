@@ -3,49 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SGA - Mi Perfil y Cursos</title>
+    <title>SGA | Mi Perfil</title>
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <header class="navbar">
-        <div class="logo">SGA UNSA</div>
-        <nav>
-            <ul>
-                <li><a href="#" class="active">Cursos Disponibles</a></li>
-                <li><a href="#">Mis Matrículas</a></li>
-            </ul>
-        </nav>
-        <div class="user-menu">
-            <span id="userEmail">Cargando usuario...</span>
+    <header class="main-header">
+        <div class="header-content">
+            <h1>SGA - Panel Principal</h1>
             <button id="logoutButton" class="btn-outline">Cerrar Sesión</button>
         </div>
     </header>
-
     <main class="dashboard-container">
-        <section class="intro-section">
-            <h2>Inscripción Semestre 2026-B</h2>
-            <p>Selecciona los cursos en los que deseas matricularte.</p>
-            <div id="alertMessage" class="alert-message"></div>
+        <section class="profile-info">
+            <h2>Bienvenido</h2>
+            <p id="userEmail">Cargando perfil...</p>
         </section>
-
-        <section class="courses-grid" id="coursesList">
-            <article class="course-card">
-                <div class="course-info">
-                    <h3>Desarrollo Web</h3>
-                    <p class="code">Código: 2501210</p>
-                    <p class="credits">Créditos: 4</p>
-                </div>
-                <div class="course-action">
-                    <button class="btn-enroll" data-id="1">Inscribirse</button>
-                </div>
-            </article>
+        <section class="courses-section">
+            <h2>Catálogo de Cursos</h2>
+            <div id="coursesList" class="courses-grid">
+                <!-- Rodrigo inyectará las tarjetas de cursos aquí -->
+            </div>
         </section>
     </main>
-
-    <footer class="main-footer">
-        <p>&copy; 2026 Sistema de Gestión Académica - EPIS</p>
-    </footer>
-
+    <!-- Script para Rodrigo -->
     <script src="js/perfil.js"></script>
 </body>
 </html>
