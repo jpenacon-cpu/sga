@@ -19,13 +19,24 @@
             <p id="userEmail">Cargando perfil...</p>
         </section>
         <section class="courses-section">
-            <h2>Catálogo de Cursos</h2>
-            <div id="coursesList" class="courses-grid">
-                <!-- Rodrigo inyectará las tarjetas de cursos aquí -->
-            </div>
+            <h2>Estudiantes Registrados</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Email</th>
+                        <th>Carrera</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+                <!-- client.js inyectará dinámicamente las filas -->
+                <tbody id="studentTableBody"></tbody>
+            </table>
         </section>
     </main>
     <!-- Script para Rodrigo -->
     <script src="js/perfil.js"></script>
+    <script src="js/client.js"></script>
 </body>
 </html>
