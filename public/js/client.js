@@ -99,3 +99,60 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     }
+    //ACCIONES DE TABLA (EDITAR Y ELIMINAR)
+    function asignarEventosBotones() {
+        document.querySelectorAll('.btn-editar').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                const id = e.target.getAttribute('data-id');
+                try {
+                    const response = await fetch(`${API_URL}/${id}`, { credentials: 'same-origin' });
+                    const est = await response.json();
+
+                    if (response.ok) {
+                        studentIdInput.value = est.id;
+                        nombreInput.value = est.nombre;
+                        emailInput.value = est.email;
+                        carreraInput.value = est.carrera;
+                        if (btnCancelar) btnCancelar.hidden = false;
+                    }
+                } catch (error) {
+                    mostrarMensaje('No se pudo cargar los datos para edición', 'error');
+                }
+            });
+        });
+
+        document.querySelectorAll('.btn-eliminar').forEach(btn => {
+            btn.addEventListener('click', async (e) => {
+                const id = e.target.getAttribute('data-id');
+                if (!confirm('¿Desea eliminar este estudiante?')) return;
+
+                try {
+                    const response = await fetch(`${API_URL}/${id}`, {
+                        method: 'DELETE',
+                        credentials: 'same-origin'
+                    });
+
+                    const data = await response.json();
+                    if (!response.ok) throw new Error(data.message || 'Error al eliminar');
+
+                    mostrarMensaje('Estudiante eliminado', 'success');
+                    cargarEstudiantes();
+                } catch (error) {
+                    mostrarMensaje(error.message, 'error');
+                }
+            });
+        });
+    }
+
+    function limpiarFormulario() {
+        if (studentForm) studentForm.reset();
+        if (studentIdInput) studentIdInput.value = '';
+        if (btnCancelar) btnCancelar.hidden = true;
+    }
+
+    if (btnCancelar) {
+        btnCancelar.addEventListener('click', limpiarFormulario);
+    }
+
+    cargarEstudiantes();
+});
