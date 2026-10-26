@@ -1,4 +1,9 @@
 const pool = require('../db');
+let estudiantesSimulados = [
+    { id: 1, nombre: "Jair Peña", email: "jair.pena@unsa.edu.pe", carrera: "Ingeniería de Sistemas" },
+    { id: 2, nombre: "Carlos Supo", email: "carlos.supo@unsa.edu.pe", carrera: "Ingeniería Industrial" },
+    { id: 3, nombre: "Rodrigo Ramírez", email: "rodrigo.ramirez@unsa.edu.pe", carrera: "Ciencia de la Computación" }
+];
 exports.getEstudiantes = async (req,res)=> {
     try{
         const result = await pool.query('SELECT * FROM estudiantes ORDER BY id');
