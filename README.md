@@ -16,7 +16,10 @@
 | :--- | :--- |
 | **Repositorio** | https://github.com/rescobedoq/sga.git |
 | **Informes** | |
-| lab07 | https://github.com/rescobedoq/sga/blob/main/informes/IDWeb_lab07_avance_proyecto.pdf |
+| lab07 | https://drive.google.com/file/d/1XehZm0zYLnwC9uE9BYRHyoyVJu24eeG_/view?usp=sharing |
+| lab08 | https://drive.google.com/file/d/1vIMRqdgtwcOLICkWIvvPMTvbqsSSQK16/view?usp=sharing |
+| lab09 | https://drive.google.com/file/d/1-eI-qF0LaZjdnfp6IK6r5rAvVxuNCPyl/view?usp=sharing |
+
 
 ---
 
