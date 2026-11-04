@@ -5,6 +5,7 @@ inscripción de cursos. Backend en Node.js + Express, base de datos PostgreSQL y
 
 ## Funcionalidades
 
+
 | Rol | Qué puede hacer | Página al ingresar |
 | :--- | :--- | :--- |
 | **Administrador** | Ver, registrar, editar y eliminar estudiantes | `perfil.html` |
@@ -15,6 +16,44 @@ inscripción de cursos. Backend en Node.js + Express, base de datos PostgreSQL y
 - Un controlador de rol (`GET /api/rol`) indica quién es el usuario, si es admin y a qué panel debe ir.
 - Las páginas y la API están protegidas en el servidor: un estudiante que escriba `perfil.html` en la barra
   es redirigido a sus cursos, y la API responde `403` si no es administrador.
+=======
+| Equipo | Rol | Porcentaje |
+| :--- | :--- | :---: |
+| Jahir Peña Condori | Coordinador / Desarrollador backend | 25% |
+| jose luis adco ahuanlla | Desarrollador frontend (HTML/CSS) | 25% |
+| Rodrigo Nelson Zeballos Bruna | Desarrollador frontend (JS Fetch) | 25% |
+| Daniel Gonzales Trelles | QA / Control de Calidad y Pruebas | 25% |
+| | **Total** | **100%** |
+
+| Entregables | URL |
+| :--- | :--- |
+| **Repositorio** | https://github.com/rescobedoq/sga.git |
+| **Informes** | |
+| lab07 | https://drive.google.com/file/d/1XehZm0zYLnwC9uE9BYRHyoyVJu24eeG_/view?usp=sharing |
+| lab08 | https://drive.google.com/file/d/1vIMRqdgtwcOLICkWIvvPMTvbqsSSQK16/view?usp=sharing |
+| lab09 | https://drive.google.com/file/d/1-eI-qF0LaZjdnfp6IK6r5rAvVxuNCPyl/view?usp=sharing |
+
+
+---
+
+## Tecnología utilizada
+
+| Ítem | Tecnología |
+| :--- | :--- |
+| **Desarrollo** | Windows / Linux |
+| | Git |
+| | GitHub |
+| | Visual Studio Code |
+| **Frontend** | HTML5 |
+| | CSS3 |
+| | JavaScript (ES6+ / Fetch API) |
+| **Backend** | Node.js |
+| | Express.js |
+| | bcryptjs (Encriptación Hash) |
+| | express-session (Gestión de Sesiones) |
+| | dotenv (Variables de entorno) |
+
+---
 
 ## Estructura del proyecto
 
