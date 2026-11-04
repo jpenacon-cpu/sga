@@ -37,30 +37,44 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     //RENDERIZAR TABLA CON DOM
     function renderizarTabla(estudiantes) {
-        if (!tableBody) return;
-        tableBody.innerHTML = '';
+    if (!tableBody) return;
+    tableBody.innerHTML = '';
 
-        if (estudiantes.length === 0) {
-            tableBody.innerHTML = '<tr><td colspan="5">No hay estudiantes registrados.</td></tr>';
-            return;
-        }
+    if (estudiantes.length === 0) {
+        tableBody.innerHTML = '<tr><td colspan="5">No hay estudiantes registrados.</td></tr>';
+        return;
+    }
 
-        estudiantes.forEach(est => {
-            const row = document.createElement('tr');
-            row.innerHTML = `
-                <td>${est.id}</td>
-                <td>${est.nombre}</td>
-                <td>${est.email}</td>
-                <td>${est.carrera}</td>
-                <td>
-                    <button class="btn-editar" data-id="${est.id}">Editar</button>
-                    <button class="btn-eliminar danger" data-id="${est.id}">Eliminar</button>
-                </td>
-            `;
-            tableBody.appendChild(row);
-        });
+    // Consultar si el usuario actual tiene permisos de administrador
+    const userRol = localStorage.getItem('userRol');
+    const esAdmin = (userRol === 'admin');
 
+    // Ocultar o mostrar el encabezado "Acciones" en la tabla
+    const thAcciones = document.querySelector('th.col-acciones') || document.querySelectorAll('th')[4];
+    if (thAcciones) {
+        thAcciones.style.display = esAdmin ? '' : 'none';
+    }
+
+    estudiantes.forEach(est => {
+        const row = document.createElement('tr');
+        row.innerHTML = `
+            <td>${est.id}</td>
+            <td>${est.nombre}</td>
+            <td>${est.email}</td>
+            <td>${est.carrera}</td>
+            ${esAdmin ? `
+            <td class="col-acciones">
+                <button class="btn-editar" data-id="${est.id}">Editar</button>
+                <button class="btn-eliminar danger" data-id="${est.id}">Eliminar</button>
+            </td>
+            ` : ''}
+        `;
+        tableBody.appendChild(row);
+    });
+
+    if (esAdmin) {
         asignarEventosBotones();
+    }
     }
 
     //REGISTRAR O ACTUALIZAR

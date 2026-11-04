@@ -1,48 +1,32 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const registerForm = document.getElementById('registerForm');
-    const message = document.getElementById('message');
+  const form = document.getElementById('registerForm');
+  const mensaje = document.getElementById('mensaje');
+  const boton = document.getElementById('btnRegister');
 
-    if (registerForm) {
-        registerForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
 
-            const email = document.getElementById('email').value.trim();
-            const password = document.getElementById('password').value;
-            const confirmPassword = document.getElementById('confirmPassword').value;
-if (password !== confirmPassword) {
-                message.textContent = 'Las contraseñas no coinciden.';
-                message.className = 'error';
-                return;
-            }
+    const email = document.getElementById('email').value.trim();
+    const password = document.getElementById('password').value;
+    const confirmacion = document.getElementById('confirmPassword').value;
 
-            try {
-                const response = await fetch('/api/auth/register', {
-                    method: 'POST',
-                    headers: {
-                        'Content-Type': 'application/json'
-                    },
-                    body: JSON.stringify({ email, password })
-                });
-
-                const data = await response.json();
-
-                if (!response.ok) {
-                    message.textContent = data.message || 'Error en el registro.';
-                    message.className = 'error';
-                    return;
-                }
-
-                message.textContent = '¡Registro exitoso! Redirigiendo al login...';
-                message.className = 'success';
-
-                setTimeout(() => {
-                    window.location.href = 'login.html';
-                }, 1500);
-            } catch (error) {
-                console.error('Error:', error);
-                message.textContent = 'Error de conexión con el servidor.';
-                message.className = 'error';
-            }
-        });
+    if (password !== confirmacion) {
+      SGA.mostrarMensaje(mensaje, 'Las contraseñas no coinciden.', 'error');
+      return;
     }
-});           
+    if (password.length < 6) {
+      SGA.mostrarMensaje(mensaje, 'La contraseña debe tener al menos 6 caracteres.', 'error');
+      return;
+    }
+
+    boton.disabled = true;
+    try {
+      await SGA.api('/api/auth/register', { method: 'POST', body: { email, password } });
+      SGA.mostrarMensaje(mensaje, 'Cuenta creada. Redirigiendo al inicio de sesión…', 'success');
+      setTimeout(() => { window.location.href = 'login.html'; }, 1500);
+    } catch (err) {
+      SGA.mostrarMensaje(mensaje, err.message, 'error');
+      boton.disabled = false;
+    }
+  });
+});

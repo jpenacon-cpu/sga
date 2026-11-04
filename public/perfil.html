@@ -1,42 +1,77 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SGA | Mi Perfil</title>
-    <link rel="stylesheet" href="css/styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SGA | Panel de administración</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/perfil.css">
 </head>
 <body>
-    <header class="main-header">
-        <div class="header-content">
-            <h1>SGA - Panel Principal</h1>
-            <button id="logoutButton" class="btn-outline">Cerrar Sesión</button>
+  <header class="main-header">
+    <div class="header-content">
+      <h1>SGA · Panel de administración</h1>
+      <button id="btnLogout" class="btn-outline">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card welcome">
+      <div>
+        <h2>Bienvenido</h2>
+        <p id="userEmail">Cargando…</p>
+      </div>
+      <span class="badge badge-admin">Administrador</span>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>Gestión de estudiantes</h2>
+      </div>
+
+      <form id="studentForm" class="form-grid" autocomplete="off">
+        <input type="hidden" id="studentId">
+        <div class="form-group">
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" required>
         </div>
-    </header>
-    <main class="dashboard-container">
-        <section class="profile-info">
-            <h2>Bienvenido</h2>
-            <p id="userEmail">Cargando perfil...</p>
-        </section>
-        <section class="courses-section">
-            <h2>Estudiantes Registrados</h2>
-            <table>
-                <thead>
-                    <tr>
-                        <th>ID</th>
-                        <th>Nombre</th>
-                        <th>Email</th>
-                        <th>Carrera</th>
-                        <th>Acciones</th>
-                    </tr>
-                </thead>
-                <!-- client.js inyectará dinámicamente las filas -->
-                <tbody id="studentTableBody"></tbody>
-            </table>
-        </section>
-    </main>
-    <!-- Script para Rodrigo -->
-    <script src="js/perfil.js"></script>
-    <script src="js/client.js"></script>
+        <div class="form-group">
+          <label for="email">Correo</label>
+          <input type="email" id="email" required>
+        </div>
+        <div class="form-group">
+          <label for="carrera">Carrera</label>
+          <input type="text" id="carrera" required>
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="btnGuardar" class="btn-primary">Registrar</button>
+          <button type="button" id="btnCancelar" class="btn-ghost" hidden>Cancelar edición</button>
+        </div>
+      </form>
+
+      <p id="mensaje" class="alert" hidden></p>
+    </section>
+
+    <section class="card">
+      <h2>Estudiantes registrados</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Nombre</th>
+              <th>Email</th>
+              <th>Carrera</th>
+              <th>Acciones</th>
+            </tr>
+          </thead>
+          <tbody id="studentTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/perfil.js"></script>
 </body>
 </html>

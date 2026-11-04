@@ -1,0 +1,9 @@
+/* Ajustes de la página de estudiante */
+.stats { display: flex; gap: 16px; flex-wrap: wrap; }
+.stat {
+  background: var(--azul-claro); border-radius: 10px;
+  padding: 14px 22px; min-width: 180px;
+}
+.stat strong { display: block; font-size: 1.9rem; color: var(--azul); line-height: 1.2; }
+.stat span { color: var(--gris); font-size: 0.9rem; }
+#misCursosBody td:last-child, #catalogoBody td:last-child { width: 160px; }

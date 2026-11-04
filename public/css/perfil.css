@@ -1,0 +1,3 @@
+/* Ajustes del panel de administración */
+.estudiantes-form { margin-bottom: 8px; }
+#studentTableBody tr td:first-child { width: 70px; }

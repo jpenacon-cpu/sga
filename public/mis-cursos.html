@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SGA | Mis cursos</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/mis-cursos.css">
+</head>
+<body>
+  <header class="main-header">
+    <div class="header-content">
+      <h1>SGA · Mis cursos</h1>
+      <button id="btnLogout" class="btn-outline">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card welcome">
+      <div>
+        <h2>Bienvenido</h2>
+        <p id="userEmail">Cargando…</p>
+      </div>
+      <span class="badge">Estudiante</span>
+    </section>
+
+    <section class="card">
+      <div class="stats">
+        <div class="stat">
+          <strong id="totalInscritos">0</strong>
+          <span>Cursos inscritos</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Mis cursos</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Código</th><th>Curso</th><th>Docente</th><th>Créditos</th><th>Acción</th></tr>
+          </thead>
+          <tbody id="misCursosBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Cursos disponibles</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Código</th><th>Curso</th><th>Docente</th><th>Créditos</th><th>Acción</th></tr>
+          </thead>
+          <tbody id="catalogoBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <p id="mensaje" class="alert" hidden></p>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/mis-cursos.js"></script>
+</body>
+</html>
