@@ -5,15 +5,66 @@ base de datos PostgreSQL y frontend en HTML, CSS y JavaScript.
 
 ## Qué hace cada rol
 
+<<<<<<< HEAD
 | Rol | Puede | Página al ingresar |
+=======
+
+| Rol | Qué puede hacer | Página al ingresar |
+>>>>>>> b4156a80651872aef6abe09a1daea19dcf00ea1f
 | :--- | :--- | :--- |
 | **Administrador** | Gestionar estudiantes, cambiar roles de usuarios y asignar un docente a cada curso | `perfil.html` |
 | **Docente** | Ver sus cursos, crear actividades con fecha límite y puntaje, y calificar a sus estudiantes con nota y comentario | `docente.html` |
 | **Estudiante** | Inscribirse en cursos, enviar entregas de sus actividades y ver sus notas y comentarios | `mis-cursos.html` |
 
+<<<<<<< HEAD
 Flujo general: el administrador crea o registra cuentas, cambia el rol a **docente** a quien dicte cursos y
 le asigna los cursos. El docente crea actividades y califica las entregas de los estudiantes matriculados.
 Cada estudiante ve sus actividades, envía su entrega antes de la fecha límite y consulta su nota.
+=======
+- Registro e inicio de sesión con contraseñas cifradas (bcrypt).
+- Sesiones con cookies `httpOnly`, regeneradas al iniciar sesión.
+- Un controlador de rol (`GET /api/rol`) indica quién es el usuario, si es admin y a qué panel debe ir.
+- Las páginas y la API están protegidas en el servidor: un estudiante que escriba `perfil.html` en la barra
+  es redirigido a sus cursos, y la API responde `403` si no es administrador.
+=======
+| Equipo | Rol | Porcentaje |
+| :--- | :--- | :---: |
+| Jahir Peña Condori | Coordinador / Desarrollador backend | 25% |
+| jose luis adco ahuanlla | Desarrollador frontend (HTML/CSS) | 25% |
+| Rodrigo Nelson Zeballos Bruna | Desarrollador frontend (JS Fetch) | 25% |
+| Daniel Gonzales Trelles | QA / Control de Calidad y Pruebas | 25% |
+| | **Total** | **100%** |
+
+| Entregables | URL |
+| :--- | :--- |
+| **Repositorio** | https://github.com/rescobedoq/sga.git |
+| **Informes** | |
+| lab07 | https://drive.google.com/file/d/1XehZm0zYLnwC9uE9BYRHyoyVJu24eeG_/view?usp=sharing |
+| lab08 | https://drive.google.com/file/d/1vIMRqdgtwcOLICkWIvvPMTvbqsSSQK16/view?usp=sharing |
+| lab09 | https://drive.google.com/file/d/1-eI-qF0LaZjdnfp6IK6r5rAvVxuNCPyl/view?usp=sharing |
+
+
+---
+
+## Tecnología utilizada
+
+| Ítem | Tecnología |
+| :--- | :--- |
+| **Desarrollo** | Windows / Linux |
+| | Git |
+| | GitHub |
+| | Visual Studio Code |
+| **Frontend** | HTML5 |
+| | CSS3 |
+| | JavaScript (ES6+ / Fetch API) |
+| **Backend** | Node.js |
+| | Express.js |
+| | bcryptjs (Encriptación Hash) |
+| | express-session (Gestión de Sesiones) |
+| | dotenv (Variables de entorno) |
+
+---
+>>>>>>> b4156a80651872aef6abe09a1daea19dcf00ea1f
 
 ## Estructura
 
