@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SGA | Panel docente</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/docente.css">
+</head>
+<body>
+  <header class="main-header">
+    <div class="header-content">
+      <h1>SGA · Panel docente</h1>
+      <button id="btnLogout" class="btn-outline">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card welcome">
+      <div>
+        <h2>Bienvenido</h2>
+        <p id="userEmail">Cargando…</p>
+      </div>
+      <span class="badge">Docente</span>
+    </section>
+
+    <section class="card">
+      <h2>Mis cursos</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Código</th><th>Curso</th><th>Estudiantes</th><th>Acción</th></tr>
+          </thead>
+          <tbody id="cursosBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="tituloActividades">Actividades</h2>
+      <p class="muted">Selecciona un curso con "Gestionar" para crear actividades.</p>
+
+      <form id="actividadForm" class="form-grid actividad-form" autocomplete="off">
+        <div class="form-group">
+          <label for="titulo">Título</label>
+          <input type="text" id="titulo" maxlength="120" required>
+        </div>
+        <div class="form-group">
+          <label for="fechaLimite">Fecha límite</label>
+          <input type="date" id="fechaLimite">
+        </div>
+        <div class="form-group">
+          <label for="puntajeMax">Puntaje máximo</label>
+          <input type="number" id="puntajeMax" min="1" max="100" step="0.5" value="20" required>
+        </div>
+        <div class="form-group" style="grid-column: 1 / -1">
+          <label for="descripcion">Descripción (opcional)</label>
+          <textarea id="descripcion" maxlength="2000"></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="submit" class="btn-primary">Crear actividad</button>
+        </div>
+      </form>
+
+      <div class="table-wrap" style="margin-top: 24px">
+        <table>
+          <thead>
+            <tr>
+              <th>Título</th><th>Fecha límite</th><th>Puntaje</th>
+              <th>Entregas</th><th>Calificadas</th><th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="actividadesBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2 id="tituloCalificaciones">Calificaciones</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Estudiante</th><th>Entrega</th><th>Entregado</th>
+              <th>Nota</th><th>Comentario</th><th>Acción</th>
+            </tr>
+          </thead>
+          <tbody id="calificacionesBody">
+            <tr><td colspan="6" class="vacio">Selecciona una actividad para calificar.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <p id="mensaje" class="alert" hidden></p>
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/docente.js"></script>
+</body>
+</html>

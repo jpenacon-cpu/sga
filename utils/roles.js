@@ -1,9 +1,18 @@
 const ROLES = Object.freeze({
   ADMIN: 'admin',
+  DOCENTE: 'docente',
   ESTUDIANTE: 'estudiante'
 });
 
-// Panel al que debe entrar cada rol después de iniciar sesión
-const inicioPorRol = (rol) => (rol === ROLES.ADMIN ? '/perfil.html' : '/mis-cursos.html');
+const ROLES_VALIDOS = Object.values(ROLES);
 
-module.exports = { ROLES, inicioPorRol };
+// Página de inicio de cada rol
+const INICIO = {
+  admin: '/perfil.html',
+  docente: '/docente.html',
+  estudiante: '/mis-cursos.html'
+};
+
+const inicioPorRol = (rol) => INICIO[rol] || '/mis-cursos.html';
+
+module.exports = { ROLES, ROLES_VALIDOS, inicioPorRol };

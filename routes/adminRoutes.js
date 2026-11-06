@@ -1,0 +1,14 @@
+const express = require('express');
+const router = express.Router();
+const { requireAdmin } = require('../middleware/authMiddleware');
+const admin = require('../controllers/adminController');
+
+// Todo el módulo de administración es solo para administradores
+router.use(requireAdmin);
+
+router.get('/usuarios', admin.getUsuarios);
+router.put('/usuarios/:id/rol', admin.cambiarRol);
+router.get('/cursos', admin.getCursos);
+router.put('/cursos/:id/docente', admin.asignarDocente);
+
+module.exports = router;

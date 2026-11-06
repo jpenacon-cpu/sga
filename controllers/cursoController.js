@@ -6,26 +6,29 @@ const parseId = (valor) => {
   return Number.isInteger(n) && n > 0 ? n : null;
 };
 
-// GET /api/cursos -> catálogo completo, indicando en cuáles está inscrito el usuario
+// GET /api/cursos -> catálogo, con el docente asignado y si el estudiante ya está inscrito
 exports.getCatalogo = async (req, res) => {
   const r = await db.query(
-    `SELECT c.id, c.codigo, c.nombre, c.docente, c.creditos,
+    `SELECT c.id, c.codigo, c.nombre, c.creditos,
+            COALESCE(u.email, c.docente) AS docente,
             (i.usuario_id IS NOT NULL) AS inscrito
      FROM cursos c
-     LEFT JOIN inscripciones i
-       ON i.curso_id = c.id AND i.usuario_id = $1
+     LEFT JOIN usuarios u ON u.id = c.docente_id
+     LEFT JOIN inscripciones i ON i.curso_id = c.id AND i.usuario_id = $1
      ORDER BY c.nombre`,
     [req.session.userId]
   );
   return ok(res, r.rows);
 };
 
-// GET /api/mis-cursos -> solo los cursos en los que está inscrito el usuario
+// GET /api/mis-cursos -> cursos en los que está matriculado el estudiante
 exports.getMisCursos = async (req, res) => {
   const r = await db.query(
-    `SELECT c.id, c.codigo, c.nombre, c.docente, c.creditos
+    `SELECT c.id, c.codigo, c.nombre, c.creditos,
+            COALESCE(u.email, c.docente) AS docente
      FROM inscripciones i
      JOIN cursos c ON c.id = i.curso_id
+     LEFT JOIN usuarios u ON u.id = c.docente_id
      WHERE i.usuario_id = $1
      ORDER BY c.nombre`,
     [req.session.userId]
