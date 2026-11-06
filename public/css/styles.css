@@ -126,3 +126,19 @@ input {
   .container { padding: 16px; }
   th, td { padding: 10px; }
 }
+
+/* ----- Selects y áreas de texto (roles, docentes, actividades) ----- */
+select, textarea {
+  padding: 10px 12px;
+  border: 1px solid #c7ced6;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-family: inherit;
+  width: 100%;
+  background: #fff;
+}
+textarea { min-height: 90px; resize: vertical; }
+select:focus-visible, textarea:focus-visible { outline: 2px solid var(--azul); outline-offset: 2px; }
+
+.muted { color: var(--gris); }
+.entrega { max-width: 320px; white-space: pre-wrap; word-break: break-word; }

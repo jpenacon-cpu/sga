@@ -1,0 +1,4 @@
+/* Ajustes del panel docente */
+.nota-input { width: 90px; }
+.comentario-input { min-width: 180px; }
+.actividad-form .form-actions { grid-column: 1 / -1; }

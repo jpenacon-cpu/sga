@@ -25,9 +25,7 @@
     </section>
 
     <section class="card">
-      <div class="card-header">
-        <h2>Gestión de estudiantes</h2>
-      </div>
+      <div class="card-header"><h2>Gestión de estudiantes</h2></div>
 
       <form id="studentForm" class="form-grid" autocomplete="off">
         <input type="hidden" id="studentId">
@@ -48,26 +46,43 @@
           <button type="button" id="btnCancelar" class="btn-ghost" hidden>Cancelar edición</button>
         </div>
       </form>
-
       <p id="mensaje" class="alert" hidden></p>
-    </section>
 
-    <section class="card">
-      <h2>Estudiantes registrados</h2>
-      <div class="table-wrap">
+      <div class="table-wrap" style="margin-top: 24px">
         <table>
           <thead>
-            <tr>
-              <th>ID</th>
-              <th>Nombre</th>
-              <th>Email</th>
-              <th>Carrera</th>
-              <th>Acciones</th>
-            </tr>
+            <tr><th>ID</th><th>Nombre</th><th>Email</th><th>Carrera</th><th>Acciones</th></tr>
           </thead>
           <tbody id="studentTableBody"></tbody>
         </table>
       </div>
+    </section>
+
+    <section class="card">
+      <h2>Usuarios y roles</h2>
+      <p class="muted">Para que alguien dicte cursos, cambia su rol a Docente.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Correo</th><th>Rol</th><th>Acción</th></tr>
+          </thead>
+          <tbody id="usuariosBody"></tbody>
+        </table>
+      </div>
+      <p id="mensajeUsuarios" class="alert" hidden></p>
+    </section>
+
+    <section class="card">
+      <h2>Asignación de docentes a cursos</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Código</th><th>Curso</th><th>Docente</th><th>Acción</th></tr>
+          </thead>
+          <tbody id="cursosBody"></tbody>
+        </table>
+      </div>
+      <p id="mensajeCursos" class="alert" hidden></p>
     </section>
   </main>
 
