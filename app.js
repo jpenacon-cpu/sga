@@ -2,7 +2,11 @@ require('dotenv').config();
 const path = require('path');
 const express = require('express');
 const session = require('express-session');
+const helmet = require('helmet');
+const { rateLimit } = require('express-rate-limit');
+const pgSession = require('connect-pg-simple')(session);
 
+const db = require('./db');
 const { pageRol } = require('./middleware/authMiddleware');
 const { ROLES } = require('./utils/roles');
 const { fail } = require('./utils/respuesta');
@@ -23,11 +27,27 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const PUBLIC_DIR = path.join(__dirname, 'public');
 
+// Render pone un proxy delante de la app. Sin esto, todos los usuarios comparten la misma IP
+// y el límite de intentos bloquearía a todos a la vez.
+app.set('trust proxy', 1);
+
+// Cabeceras de seguridad
+app.use(
+  helmet({
+    contentSecurityPolicy: {
+      useDefaults: true,
+      directives: { 'upgrade-insecure-requests': null }
+    }
+  })
+);
+
 app.use(express.json({ limit: '100kb' }));
 app.use(express.urlencoded({ extended: true }));
 
+// Sesiones guardadas en PostgreSQL: no se pierden al reiniciar Render
 app.use(
   session({
+    store: new pgSession({ pool: db, tableName: 'session' }),
     name: 'sga.sid',
     secret: process.env.SESSION_SECRET,
     resave: false,
@@ -35,6 +55,16 @@ app.use(
     cookie: { httpOnly: true, sameSite: 'lax', maxAge: 1000 * 60 * 60 * 2 }
   })
 );
+
+// Máximo 10 intentos de login cada 15 minutos por IP
+const loginLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 10,
+  standardHeaders: 'draft-7',
+  legacyHeaders: false,
+  message: { status: 'fail', message: 'Demasiados intentos de inicio de sesión. Espera 15 minutos.' }
+});
+app.use('/api/auth/login', loginLimiter);
 
 app.use((req, res, next) => {
   console.log(`[${new Date().toISOString()}] ${req.method} ${req.url}`);

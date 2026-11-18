@@ -87,7 +87,11 @@ document.addEventListener('DOMContentLoaded', async () => {
     lista.forEach((a) => {
       const tr = document.createElement('tr');
       const acc = document.createElement('td');
-      acc.appendChild(SGA.boton('Calificar', 'btn-primary', () => cargarCalificaciones(a)));
+      acc.className = 'acciones';
+      acc.append(
+        SGA.boton('Calificar', 'btn-primary', () => cargarCalificaciones(a)),
+        SGA.boton('Eliminar', 'btn-danger', () => eliminarActividad(a))
+      );
       tr.append(
         SGA.celda(a.titulo),
         SGA.celda(a.fecha_limite || 'Sin límite'),
@@ -194,6 +198,22 @@ document.addEventListener('DOMContentLoaded', async () => {
       );
       SGA.mostrarMensaje(mensaje, 'Calificación guardada.', 'success');
       cargarCalificaciones({ id: actividadActual.id });
+      cargarActividades();
+    } catch (err) {
+      SGA.mostrarMensaje(mensaje, err.message);
+    }
+  }
+    async function eliminarActividad(a) {
+    if (!confirm(`¿Eliminar "${a.titulo}"? Se borrarán también sus entregas y notas.`)) return;
+    try {
+      await SGA.api(`/api/docente/actividades/${a.id}`, { method: 'DELETE' });
+      SGA.mostrarMensaje(mensaje, 'Actividad eliminada.', 'success');
+      if (actividadActual && actividadActual.id === a.id) {
+        actividadActual = null;
+        tituloCalificaciones.textContent = 'Calificaciones';
+        calificacionesBody.innerHTML = '';
+        calificacionesBody.appendChild(SGA.filaVacia('Selecciona una actividad para calificar.', 6));
+      }
       cargarActividades();
     } catch (err) {
       SGA.mostrarMensaje(mensaje, err.message);

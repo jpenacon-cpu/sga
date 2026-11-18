@@ -156,3 +156,68 @@ exports.guardarCalificacion = async (req, res) => {
   );
   return ok(res, null, 200, 'Calificación guardada.');
 };
+
+const validarActividad = (body) => {
+const titulo = String(body.titulo ?? '').trim();
+const descripcion = String(body.descripcion ?? '').trim() || null;
+const fecha = body.fecha_limite ? String(body.fecha_limite) : null;
+const puntaje =
+  body.puntaje_max === undefined || body.puntaje_max === '' ? 20 : Number(body.puntaje_max);
+
+  if (!titulo) return { error: 'El título es obligatorio.' };
+  if (titulo.length > 120) return { error: 'El título no puede superar 120 caracteres.' };
+  if (fecha && (!/^\d{4}-\d{2}-\d{2}$/.test(fecha) || Number.isNaN(Date.parse(fecha)))) {
+    return { error: 'La fecha límite no es válida.' };
+  }
+  if (!Number.isFinite(puntaje) || puntaje < 1 || puntaje > 100) {
+    return { error: 'El puntaje máximo debe estar entre 1 y 100.' };
+  }
+  return { datos: { titulo, descripcion, fecha, puntaje } };
+};
+
+// DELETE /api/docente/actividades/:id  (borra también entregas y notas por ON DELETE CASCADE)
+exports.eliminarActividad = async (req, res) => {
+  const actividadId = parseId(req.params.id);
+  if (!actividadId) return fail(res, 400, 'Actividad no válida.');
+
+  const act = await obtenerActividad(actividadId);
+  if (!act) return fail(res, 404, 'Actividad no encontrada.');
+  if (!(await esDocenteDelCurso(req.session.userId, act.curso_id))) {
+    return fail(res, 403, 'No dictas este curso.');
+  }
+
+  await db.query('DELETE FROM actividades WHERE id = $1', [actividadId]);
+  return ok(res, null, 200, 'Actividad eliminada.');
+};
+
+// PUT /api/docente/actividades/:id  (editar título, fecha o puntaje)
+exports.editarActividad = async (req, res) => {
+  const actividadId = parseId(req.params.id);
+  if (!actividadId) return fail(res, 400, 'Actividad no válida.');
+
+  const act = await obtenerActividad(actividadId);
+  if (!act) return fail(res, 404, 'Actividad no encontrada.');
+  if (!(await esDocenteDelCurso(req.session.userId, act.curso_id))) {
+    return fail(res, 403, 'No dictas este curso.');
+  }
+
+  const { error, datos } = validarActividad(req.body);
+  if (error) return fail(res, 400, error);
+
+  // No dejar un puntaje menor que una nota ya guardada
+  const choque = await db.query(
+    'SELECT 1 FROM calificaciones WHERE actividad_id = $1 AND nota > $2 LIMIT 1',
+    [actividadId, datos.puntaje]
+  );
+  if (choque.rowCount > 0) {
+    return fail(res, 400, 'Ya hay notas mayores al nuevo puntaje máximo.');
+  }
+
+  await db.query(
+    `UPDATE actividades
+     SET titulo = $1, descripcion = $2, fecha_limite = $3, puntaje_max = $4
+     WHERE id = $5`,
+    [datos.titulo, datos.descripcion, datos.fecha, datos.puntaje, actividadId]
+  );
+  return ok(res, null, 200, 'Actividad actualizada.');
+};
