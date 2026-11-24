@@ -13,19 +13,43 @@
             <button id="logoutButton" class="btn-outline">Cerrar Sesión</button>
         </div>
     </header>
+
     <main class="dashboard-container">
         <section class="profile-info">
             <h2>Bienvenido</h2>
             <p id="userEmail">Cargando perfil...</p>
+            <div id="message" class="alert-message"></div>
         </section>
+
         <section class="courses-section">
             <h2>Catálogo de Cursos</h2>
             <div id="coursesList" class="courses-grid">
-                <!-- Rodrigo inyectará las tarjetas de cursos aquí -->
+                <!-- Tarjetas de cursos -->
             </div>
         </section>
+
+        <!-- Panel exclusivo del Administrador (oculto para estudiantes y docentes) -->
+        <section id="panelAdminInscripciones" class="profile-info" style="display: none; margin-top: 30px;">
+            <h2>Gestión de Matrículas (Solo Administrador)</h2>
+            <p>Desde aquí puedes retirar a un estudiante de un curso inscrito.</p>
+            <div id="mensajeInscripciones" class="alert-message"></div>
+            <table class="data-table" style="width: 100%; border-collapse: collapse; margin-top: 15px;">
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Correo del Estudiante</th>
+                        <th>Código</th>
+                        <th>Curso</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaInscripcionesAdmin">
+                    <tr><td colspan="5">Cargando matrículas...</td></tr>
+                </tbody>
+            </table>
+        </section>
     </main>
-    <!-- Script para Rodrigo -->
+
     <script src="js/perfil.js"></script>
 </body>
 </html>

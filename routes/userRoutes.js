@@ -1,6 +1,10 @@
 const express = require('express');
 const router = express.Router();
 const authMiddleware = require('../middleware/authMiddleware');
-const authControllers = require('../controllers/authControllers');
-router.get('/perfil', authMiddleware.requireAuth, authControllers.getProfile);
+const authController = require('../controllers/authController');
+
+router.get('/perfil', authMiddleware.requireAuth, authController.getProfile);
+router.get('/inscripciones/todas', authMiddleware.requireAuth, authMiddleware.requireAdmin, authController.getTodasInscripciones);
+router.delete('/inscripciones/:id', authMiddleware.requireAuth, authMiddleware.requireAdmin, authController.retirarEstudiante);
+
 module.exports = router;
