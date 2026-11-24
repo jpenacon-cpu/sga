@@ -10,5 +10,7 @@ router.get('/usuarios', admin.getUsuarios);
 router.put('/usuarios/:id/rol', admin.cambiarRol);
 router.get('/cursos', admin.getCursos);
 router.put('/cursos/:id/docente', admin.asignarDocente);
+router.get('/inscripciones', admin.getInscripciones);
+router.delete('/inscripciones/:usuarioId/:cursoId', admin.retirarEstudiante);
 
 module.exports = router;

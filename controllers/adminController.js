@@ -74,3 +74,31 @@ exports.asignarDocente = async (req, res) => {
   if (r.rowCount === 0) return fail(res, 404, 'Curso no encontrado.');
   return ok(res, null, 200, 'Docente asignado.');
 };
+
+// GET /api/admin/inscripciones -> todas las matrículas (estudiante, curso)
+exports.getInscripciones = async (req, res) => {
+  const r = await db.query(
+    `SELECT i.usuario_id, i.curso_id, u.email AS estudiante,
+            c.codigo, c.nombre AS curso,
+            TO_CHAR(i.creado_en, 'DD/MM/YYYY') AS fecha
+     FROM inscripciones i
+     JOIN usuarios u ON u.id = i.usuario_id
+     JOIN cursos c ON c.id = i.curso_id
+     ORDER BY c.nombre, u.email`
+  );
+  return ok(res, r.rows);
+};
+
+// DELETE /api/admin/inscripciones/:usuarioId/:cursoId -> retira al estudiante del curso
+exports.retirarEstudiante = async (req, res) => {
+  const usuarioId = parseId(req.params.usuarioId);
+  const cursoId = parseId(req.params.cursoId);
+  if (!usuarioId || !cursoId) return fail(res, 400, 'Datos no válidos.');
+
+  const r = await db.query(
+    'DELETE FROM inscripciones WHERE usuario_id = $1 AND curso_id = $2',
+    [usuarioId, cursoId]
+  );
+  if (r.rowCount === 0) return fail(res, 404, 'La inscripción no existe.');
+  return ok(res, null, 200, 'Estudiante retirado del curso.');
+};

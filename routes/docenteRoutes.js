@@ -10,8 +10,8 @@ router.use(requireRol(ROLES.DOCENTE));
 router.get('/cursos', docente.getMisCursos);
 router.get('/cursos/:id/actividades', docente.getActividadesCurso);
 router.post('/cursos/:id/actividades', docente.crearActividad);
+router.delete('/actividades/:id', docente.eliminarActividad);
 router.get('/actividades/:id/calificaciones', docente.getCalificaciones);
 router.put('/actividades/:id/calificaciones/:estudianteId', docente.guardarCalificacion);
-router.put('/actividades/:id', docente.editarActividad);
-router.delete('/actividades/:id', docente.eliminarActividad);
+
 module.exports = router;
