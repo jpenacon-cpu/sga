@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 const { ROLES, inicioPorRol } = require('../utils/roles');
 const { fail } = require('../utils/respuesta');
 
@@ -29,24 +28,3 @@ const pageRol = (...roles) => (req, res, next) => {
 };
 
 module.exports = { requireAuth, requireRol, requireAdmin, pageRol };
-=======
-exports.requireAuth = (req, res, next) => {
-    if (req.session && req.session.userId) {
-        return next();
-    }
-    return res.status(401).json({
-        status: 'fail',
-        message: 'Acceso no autorizado'
-    });
-};
-
-exports.requireAdmin = (req, res, next) => {
-    if (req.session && req.session.rol === 'administrador') {
-        return next();
-    }
-    return res.status(403).json({
-        status: 'fail',
-        message: 'Solo el administrador puede retirar estudiantes de un curso.'
-    });
-};
->>>>>>> feature/mejoras-backend

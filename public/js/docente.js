@@ -203,7 +203,8 @@ document.addEventListener('DOMContentLoaded', async () => {
       SGA.mostrarMensaje(mensaje, err.message);
     }
   }
-    async function eliminarActividad(a) {
+
+  async function eliminarActividad(a) {
     if (!confirm(`¿Eliminar "${a.titulo}"? Se borrarán también sus entregas y notas.`)) return;
     try {
       await SGA.api(`/api/docente/actividades/${a.id}`, { method: 'DELETE' });
