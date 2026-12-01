@@ -241,9 +241,12 @@ document.addEventListener('DOMContentLoaded', async () => {
 
   function tr(...celdas) {
     const fila = document.createElement('tr');
-    celdas.forEach((c) => fila.appendChild(typeof c === 'string' ? SGA.celda(c) : c));
+    celdas.forEach((c) => {
+      if (c instanceof Node) fila.appendChild(c);
+      else fila.appendChild(SGA.celda(String(c)));
+    });
     return fila;
-  }
+    }
 
   // ----- Matrículas: retirar estudiantes de un curso -----
   const inscripcionesBody = $('inscripcionesBody');
