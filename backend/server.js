@@ -6,8 +6,8 @@ const helmet = require('helmet');
 const { rateLimit } = require('express-rate-limit');
 const pgSession = require('connect-pg-simple')(session);
 
-const db = require('./db');
-const { pageRol } = require('./middleware/authMiddleware');
+const db = require('./config/database');
+const { pageRol } = require('./middlewares/authMiddleware');
 const { ROLES } = require('./utils/roles');
 const { fail } = require('./utils/respuesta');
 const authRoutes = require('./routes/authRoutes');
@@ -25,7 +25,7 @@ if (!process.env.SESSION_SECRET) {
 
 const app = express();
 const PORT = process.env.PORT || 3000;
-const PUBLIC_DIR = path.join(__dirname, 'public');
+const PUBLIC_DIR = path.join(__dirname, '..', 'frontend');
 
 // Render usa un proxy delante de la app: sin esto, el límite de intentos vería una sola IP
 app.set('trust proxy', 1);

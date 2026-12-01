@@ -1,5 +1,5 @@
 const bcrypt = require('bcryptjs');
-const db = require('../db');
+const db = require('../config/database');
 const { ok, fail } = require('../utils/respuesta');
 const { ROLES, inicioPorRol } = require('../utils/roles');
 

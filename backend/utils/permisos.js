@@ -1,4 +1,4 @@
-const db = require('../db');
+const db = require('../config/database');
 
 // ¿El docente es el titular asignado a este curso?
 exports.esDocenteDelCurso = async (usuarioId, cursoId) => {

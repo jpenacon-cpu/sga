@@ -1,4 +1,4 @@
-const db = require('../db');
+const db = require('../config/database');
 const { ok, fail } = require('../utils/respuesta');
 const { ROLES, ROLES_VALIDOS } = require('../utils/roles');
 
@@ -101,4 +101,25 @@ exports.retirarEstudiante = async (req, res) => {
   );
   if (r.rowCount === 0) return fail(res, 404, 'La inscripción no existe.');
   return ok(res, null, 200, 'Estudiante retirado del curso.');
+};
+
+// GET /api/admin/reportes/cursos -> resumen por curso (reporte)
+exports.getResumenCursos = async (req, res) => {
+  const r = await db.query(
+    `SELECT c.codigo, c.nombre,
+            COALESCE(u.email, c.docente) AS docente,
+            (SELECT COUNT(*) FROM inscripciones i WHERE i.curso_id = c.id)::int AS estudiantes,
+            (SELECT COUNT(*) FROM actividades a WHERE a.curso_id = c.id)::int AS actividades,
+            (SELECT ROUND(AVG(cal.nota), 2)
+               FROM calificaciones cal
+               JOIN actividades a ON a.id = cal.actividad_id
+              WHERE a.curso_id = c.id AND cal.nota IS NOT NULL) AS promedio
+     FROM cursos c
+     LEFT JOIN usuarios u ON u.id = c.docente_id
+     ORDER BY c.nombre`
+  );
+  return ok(
+    res,
+    r.rows.map((f) => ({ ...f, promedio: f.promedio === null ? null : Number(f.promedio) }))
+  );
 };

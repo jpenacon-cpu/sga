@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const { requireAuth } = require('../middleware/authMiddleware');
+const { requireAuth } = require('../middlewares/authMiddleware');
 const cursos = require('../controllers/cursoController');
 
 router.get('/cursos', requireAuth, cursos.getCatalogo);

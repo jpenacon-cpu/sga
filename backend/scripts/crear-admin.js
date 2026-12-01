@@ -1,7 +1,7 @@
 // Uso: npm run crear-admin -- correo@ejemplo.com contraseña
 require('dotenv').config();
 const bcrypt = require('bcryptjs');
-const db = require('../db');
+const db = require('../config/database');
 
 (async () => {
   const [email, password] = process.argv.slice(2);

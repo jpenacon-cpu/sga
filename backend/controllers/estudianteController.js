@@ -1,4 +1,4 @@
-const db = require('../db');
+const db = require('../config/database');
 const { ok, fail } = require('../utils/respuesta');
 
 // GET /api/mis-actividades -> actividades de sus cursos, con su entrega y su nota

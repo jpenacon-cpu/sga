@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const { requireRol } = require('../middleware/authMiddleware');
+const { requireRol } = require('../middlewares/authMiddleware');
 const { ROLES } = require('../utils/roles');
 const docente = require('../controllers/docenteController');
 

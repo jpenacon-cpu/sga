@@ -1,4 +1,4 @@
-const db = require('../db');
+const db = require('../config/database');
 const { ok, fail } = require('../utils/respuesta');
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;

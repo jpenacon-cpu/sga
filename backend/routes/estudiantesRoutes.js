@@ -1,6 +1,6 @@
 const express = require('express');
 const router = express.Router();
-const { requireAdmin } = require('../middleware/authMiddleware');
+const { requireAdmin } = require('../middlewares/authMiddleware');
 const estudiantes = require('../controllers/estudiantesController');
 
 // Todo el módulo de estudiantes es solo para administradores

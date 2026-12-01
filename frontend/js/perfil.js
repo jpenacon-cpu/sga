@@ -285,4 +285,29 @@ document.addEventListener('DOMContentLoaded', async () => {
   }
 
   cargarInscripciones();
+
+  // ----- Reporte de cursos -----
+  const reporteBody = $('reporteBody');
+  const mensajeReporte = $('mensajeReporte');
+
+  async function cargarReporte() {
+    try {
+      const { data } = await SGA.api('/api/admin/reportes/cursos');
+      reporteBody.innerHTML = '';
+      if (data.length === 0) {
+        reporteBody.appendChild(SGA.filaVacia('No hay cursos registrados.', 6));
+        return;
+      }
+      data.forEach((c) => {
+        reporteBody.appendChild(
+          tr(c.codigo, c.nombre, c.docente || 'Sin asignar', c.estudiantes, c.actividades,
+            c.promedio === null ? 'Sin notas' : c.promedio.toFixed(2))
+        );
+      });
+    } catch (err) {
+      SGA.mostrarMensaje(mensajeReporte, err.message);
+    }
+  }
+
+  cargarReporte();
 });
