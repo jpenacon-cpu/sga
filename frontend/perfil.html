@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SGA | Panel de administración</title>
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/perfil.css">
+</head>
+<body>
+  <header class="main-header">
+    <div class="header-content">
+      <h1>SGA · Panel de administración</h1>
+      <button id="btnLogout" class="btn-outline">Cerrar sesión</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card welcome">
+      <div>
+        <h2>Bienvenido</h2>
+        <p id="userEmail">Cargando…</p>
+      </div>
+      <span class="badge badge-admin">Administrador</span>
+    </section>
+
+    <section class="card">
+      <div class="card-header"><h2>Gestión de estudiantes</h2></div>
+
+      <form id="studentForm" class="form-grid" autocomplete="off">
+        <input type="hidden" id="studentId">
+        <div class="form-group">
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" required>
+        </div>
+        <div class="form-group">
+          <label for="email">Correo</label>
+          <input type="email" id="email" required>
+        </div>
+        <div class="form-group">
+          <label for="carrera">Carrera</label>
+          <input type="text" id="carrera" required>
+        </div>
+        <div class="form-actions">
+          <button type="submit" id="btnGuardar" class="btn-primary">Registrar</button>
+          <button type="button" id="btnCancelar" class="btn-ghost" hidden>Cancelar edición</button>
+        </div>
+      </form>
+      <p id="mensaje" class="alert" hidden></p>
+
+      <div class="table-wrap" style="margin-top: 24px">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>Nombre</th><th>Email</th><th>Carrera</th><th>Acciones</th></tr>
+          </thead>
+          <tbody id="studentTableBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Usuarios y roles</h2>
+      <p class="muted">Para que alguien dicte cursos, cambia su rol a Docente.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Correo</th><th>Rol</th><th>Acción</th></tr>
+          </thead>
+          <tbody id="usuariosBody"></tbody>
+        </table>
+      </div>
+      <p id="mensajeUsuarios" class="alert" hidden></p>
+    </section>
+
+    <section class="card">
+      <h2>Asignación de docentes a cursos</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Código</th><th>Curso</th><th>Docente</th><th>Acción</th></tr>
+          </thead>
+          <tbody id="cursosBody"></tbody>
+        </table>
+      </div>
+      <p id="mensajeCursos" class="alert" hidden></p>
+    </section>
+    <section class="card">
+      <h2>Matrículas de estudiantes</h2>
+      <p class="muted">Aquí puedes retirar a un estudiante de un curso.</p>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Estudiante</th><th>Código</th><th>Curso</th><th>Fecha</th><th>Acción</th></tr>
+          </thead>
+          <tbody id="inscripcionesBody"></tbody>
+        </table>
+      </div>
+      <p id="mensajeInscripciones" class="alert" hidden></p>
+    </section>
+
+    <section class="card">
+      <h2>Reporte de cursos</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>Código</th><th>Curso</th><th>Docente</th><th>Estudiantes</th><th>Actividades</th><th>Promedio</th></tr>
+          </thead>
+          <tbody id="reporteBody"></tbody>
+        </table>
+      </div>
+      <p id="mensajeReporte" class="alert" hidden></p>
+    </section>
+
+  </main>
+
+  <script src="js/common.js"></script>
+  <script src="js/perfil.js"></script>
+</body>
+</html>

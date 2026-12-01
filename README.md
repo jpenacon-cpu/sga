@@ -1,72 +1,93 @@
 # SGA · Sistema de Gestión Académica
 
-Aplicación web para gestionar cursos, docentes, actividades y notas. Backend con Node.js y Express,
-base de datos PostgreSQL y frontend en HTML, CSS y JavaScript sin frameworks.
+Aplicación web para gestionar cursos, docentes, actividades y notas. Arquitectura cliente-servidor:
+frontend en HTML, CSS y JavaScript; API REST con Node.js y Express; PostgreSQL en Supabase.
+
+## Estructura del repositorio
+
+```text
+ProyectoFinal/
+├── frontend/              Páginas HTML, CSS y JavaScript (por página)
+├── backend/
+│   ├── server.js          Punto de entrada: Express, sesiones, seguridad y rutas
+│   ├── config/database.js Conexión a PostgreSQL
+│   ├── controllers/       Lógica de negocio por módulo
+│   ├── routes/            Endpoints de la API
+│   ├── middlewares/       Control de acceso por rol
+│   ├── utils/             Roles, permisos y formato de respuestas
+│   ├── scripts/           crear-admin.js
+│   ├── package.json
+│   └── .env.example
+├── database/              schema.sql, 02_docentes_notas.sql, 03_sesiones.sql
+├── docs/                  Modelo ER, arquitectura, diccionario de datos, manual y especificación
+└── README.md
+```
 
 ## Roles
 
 | Rol | Funciones | Página de inicio |
 | :--- | :--- | :--- |
-| **Administrador** | Gestiona estudiantes, cambia roles de usuarios, asigna docentes a cursos y retira estudiantes de un curso | `perfil.html` |
-| **Docente** | Ve sus cursos, crea y elimina actividades, califica entregas con nota y comentario | `docente.html` |
-| **Estudiante** | Se inscribe o retira de cursos, envía entregas antes de la fecha límite y consulta sus notas | `mis-cursos.html` |
+| **Administrador** | Estudiantes (CRUD), roles de usuarios, docentes por curso, matrículas, reporte por curso | `perfil.html` |
+| **Docente** | Cursos asignados, crear y eliminar actividades, calificar con nota y comentario | `docente.html` |
+| **Estudiante** | Inscribirse o retirarse de cursos, entregar actividades, ver notas | `mis-cursos.html` |
 
-Cualquier cuenta nueva se registra como estudiante. Solo el administrador cambia roles.
+Las cuentas nuevas son de estudiante. Solo el administrador cambia roles.
 
 ## Seguridad
 
 - Contraseñas cifradas con bcrypt.
-- Sesiones guardadas en PostgreSQL con cookie `httpOnly` y `sameSite=lax`.
-- Cabeceras de seguridad con Helmet.
-- Límite de 10 intentos de inicio de sesión cada 15 minutos por IP.
-- Control de acceso por rol en las páginas y en cada ruta de la API.
-- Un docente solo gestiona sus cursos; un estudiante solo ve sus cursos matriculados.
-- El rol nunca lo envía el cliente: lo asigna la base de datos.
-- Consultas parametrizadas y validación de datos en el servidor.
-- El frontend escribe datos con `textContent`, no con `innerHTML`.
+- Sesiones en PostgreSQL con cookie `httpOnly` y `sameSite=lax`.
+- Helmet para cabeceras de seguridad.
+- Máximo 10 intentos de inicio de sesión cada 15 minutos por IP.
+- Control de acceso por rol en cada ruta del servidor y en cada página HTML.
+- Consultas parametrizadas; validaciones en cliente y servidor.
+- Las credenciales van en variables de entorno, nunca en el código.
 
-## Estructura
+## Instalación local
 
-```text
-sga/
-├── app.js                       Express, sesiones, Helmet, límite de login y rutas
-├── db.js                        Conexión a PostgreSQL
-├── controllers/                 Lógica por módulo
-├── middleware/authMiddleware.js Control de acceso: requireAuth, requireRol, pageRol
-├── routes/                      Rutas de la API por módulo
-├── utils/                       Roles, permisos y formato de respuestas
-├── scripts/crear-admin.js       Crea o promueve un administrador
-├── sql/
-│   ├── schema.sql               Tablas base y datos de ejemplo
-│   ├── 02_docentes_notas.sql    Rol docente, actividades y calificaciones
-│   └── 03_sesiones.sql          Tabla de sesiones
-└── public/                      HTML, CSS y JS por página
-```
+1. Crear la base de datos (local o Supabase) y ejecutar en este orden, en el SQL Editor o pgAdmin:
+   `database/schema.sql`, `database/02_docentes_notas.sql` y `database/03_sesiones.sql`.
+2. Entrar al backend e instalar dependencias:
+   ```bash
+   cd backend
+   npm install
+   ```
+3. Copiar `backend/.env.example` a `backend/.env` y completar `SESSION_SECRET` y `DATABASE_URL`.
+4. Crear el administrador:
+   ```bash
+   npm run crear-admin -- correo@ejemplo.com ClaveSegura
+   ```
+5. Iniciar el servidor y abrir http://localhost:3000
+   ```bash
+   npm start
+   ```
 
-## Instalación
+## Base de datos en Supabase
 
-1. Instalar dependencias: `npm install`
-2. Crear la base `gestion_academica` (o usar la de Render) y ejecutar en este orden, en pgAdmin → Query Tool:
-   1. `sql/schema.sql`
-   2. `sql/02_docentes_notas.sql`
-   3. `sql/03_sesiones.sql`
-3. Copiar `.env.example` a `.env` y completar `SESSION_SECRET` y los datos de la base.
-   En Render, estas mismas variables van en **Environment**, no en el `.env`.
-4. Crear el administrador: `npm run crear-admin -- correo@ejemplo.com ClaveSegura`
-5. Iniciar: `npm start` y abrir http://localhost:3000
+1. Crear un proyecto en https://supabase.com.
+2. En **Project Settings → Database**, usar la cadena del **Session pooler** (Render no soporta bien IPv6).
+3. Reemplazar `[YOUR-PASSWORD]` y guardar la cadena en `DATABASE_URL` (en `backend/.env` y en las variables de Render).
+4. Ejecutar los tres archivos de `database/` en el SQL Editor de Supabase.
+5. Crear el administrador con el script de arriba.
+
+Detalle del modelo en `docs/base-de-datos.md`.
+
+## Despliegue en Render
+
+- Servicio web, rama `main`, directorio raíz `backend`, comando de inicio `npm start`.
+- Variables de entorno: `SESSION_SECRET` y `DATABASE_URL`.
 
 ## Flujo de uso
 
-1. El administrador cambia un usuario a **Docente** en *Usuarios y roles*.
-2. El administrador asigna ese docente a un curso en *Asignación de docentes a cursos*.
-3. El docente crea una actividad con fecha límite y puntaje máximo.
-4. El estudiante matriculado envía su entrega en *Mis actividades y notas*.
-5. El docente califica con nota y comentario.
-6. El estudiante ve su nota y el comentario.
+1. El administrador cambia un usuario a **Docente** y le asigna un curso.
+2. El docente crea una actividad con fecha límite y puntaje.
+3. El estudiante matriculado entrega su trabajo.
+4. El docente califica con nota y comentario.
+5. El estudiante consulta su nota.
 
 ## API
 
-Las respuestas tienen la forma `{ "status": "success" | "fail", "message": "...", "data": ... }`.
+Respuestas con el formato `{ "status": "success" | "fail", "message": "...", "data": ... }`.
 
 | Método | Ruta | Rol | Descripción |
 | :--- | :--- | :--- | :--- |
@@ -81,7 +102,7 @@ Las respuestas tienen la forma `{ "status": "success" | "fail", "message": "..."
 | POST | `/api/actividades/:id/entrega` | Estudiante | Enviar o actualizar entrega |
 | GET / POST | `/api/docente/cursos/:id/actividades` | Docente titular | Listar o crear actividades |
 | DELETE | `/api/docente/actividades/:id` | Docente titular | Eliminar actividad |
-| GET | `/api/docente/actividades/:id/calificaciones` | Docente titular | Entregas y notas de cada estudiante |
+| GET | `/api/docente/actividades/:id/calificaciones` | Docente titular | Entregas y notas |
 | PUT | `/api/docente/actividades/:id/calificaciones/:estudianteId` | Docente titular | Guardar nota y comentario |
 | GET | `/api/admin/usuarios` | Admin | Listar usuarios y roles |
 | PUT | `/api/admin/usuarios/:id/rol` | Admin | Cambiar rol |
@@ -89,11 +110,12 @@ Las respuestas tienen la forma `{ "status": "success" | "fail", "message": "..."
 | PUT | `/api/admin/cursos/:id/docente` | Admin | Asignar o quitar docente |
 | GET | `/api/admin/inscripciones` | Admin | Todas las matrículas |
 | DELETE | `/api/admin/inscripciones/:usuarioId/:cursoId` | Admin | Retirar estudiante de un curso |
+| GET | `/api/admin/reportes/cursos` | Admin | Resumen por curso |
 | GET / POST / PUT / DELETE | `/api/estudiantes[/:id]` | Admin | CRUD de estudiantes |
+
+Pruebas: colección de Postman en `04_EVIDENCIAS/` (34 pruebas).
 
 ## Notas
 
 - Si cambias el rol de alguien, esa persona debe cerrar sesión y volver a entrar.
-- Al retirar a un estudiante de un curso, se borra su matrícula; sus entregas y notas de ese curso
-  se conservan en la base para historial.
-- Si ejecutas `npm install` por primera vez, se genera `package-lock.json`.
+- Al retirar a un estudiante, se borra su matrícula; sus entregas y notas del curso se conservan.
